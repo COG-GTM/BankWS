@@ -10,6 +10,8 @@ import com.github.rshtishi.bankws.service.BankAccountService;
 @Configuration
 public class SoapPublisher {
 
+	static final String NODELAY_PROPERTY = "sun.net.httpserver.nodelay";
+
 	private BankAccountService bankAccountService;
 	private SoapProperties soapProperties;
 
@@ -18,6 +20,11 @@ public class SoapPublisher {
 		this.bankAccountService = bankAccountService;
 		this.soapProperties = soapProperties;
 		final String url = this.createUrl();
+		// The JDK HTTP server behind Endpoint.publish leaves Nagle on by default, which stalls each
+		// keep-alive response for ~40 ms behind the client's delayed ACK. Must be set before the server is created.
+		if (System.getProperty(NODELAY_PROPERTY) == null) {
+			System.setProperty(NODELAY_PROPERTY, "true");
+		}
 		Endpoint.publish(url, this.bankAccountService);
 	}
 	
