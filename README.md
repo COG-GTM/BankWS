@@ -113,7 +113,7 @@ Prerequisites:
 
 Steps:
  - Clone the repository in your computer by executing: ```git clone https://github.com/COG-GTM/BankWS.git```, then ```cd BankWS```
- - If more than one JDK is installed, point `JAVA_HOME` at JDK 11 (on Ubuntu amd64: ```export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64```; on arm64 the directory ends in `-arm64`).
+ - If more than one JDK is installed or `JAVA_HOME` is already set, point `JAVA_HOME` at JDK 11 (on Ubuntu amd64: ```export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64```; on arm64 the directory ends in `-arm64`).
  - build the project by executing:  ```sh mvnw clean install``` (`mvnw` is not committed as executable, so run it with `sh`). Port 8888 must be free: the tests start the SOAP endpoint.
  - run the application by executing:  ```sh mvnw spring-boot:run``` (it keeps running and needs ports 8080 and 8888 free)
  - On Windows, run `.\mvnw.cmd clean install` and `.\mvnw.cmd spring-boot:run` instead (PowerShell needs the `.\`); `mvnw.cmd` needs `JAVA_HOME` set to JDK 11 even with one JDK installed.
