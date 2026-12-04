@@ -113,7 +113,7 @@ Prerequisites:
 
 Steps:
  - Clone the repository in your computer by executing: ```git clone https://github.com/COG-GTM/BankWS.git && cd BankWS```
- - If more than one JDK is installed, point `JAVA_HOME` at JDK 11 (on Ubuntu: ```export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64```).
+ - If more than one JDK is installed, point `JAVA_HOME` at JDK 11 (on Ubuntu amd64: ```export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64```; on arm64 the directory ends in `-arm64`).
  - build the project by executing:  ```sh mvnw clean install``` (`mvnw` is not committed as executable, so run it with `sh`)
  - run the application by executing:  ```sh mvnw spring-boot:run``` (it keeps running and needs ports 8080 and 8888 free)
  - In another terminal, access the wsdl in url: ```http://localhost:8888/baws?wsdl``` to check if application started correctly.
