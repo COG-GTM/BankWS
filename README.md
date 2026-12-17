@@ -105,9 +105,16 @@ soap.endpoint.name=baws
 ```
 
 ## Setting up the project
- 
- - Clone the repository in your computer by executing: ```git clone https://github.com/rshtishi/BankWS.git```
- - build the project by executing:  ```mvn clean install```
- - run the application by executing:  ```mvn spring-boot:run```
- - Access the wsdl in url: ```http://localhost:8888/baws?wsdl``` to check if application started correctly.
 
+Prerequisites:
+ - Git.
+ - JDK 11. Newer JDKs (17, 21) fail to compile with `IllegalAccessError` because Lombok 1.18.12 can't access the javac internals.
+ - No Maven install is needed: the bundled Maven wrapper (`mvnw`) downloads Maven 3.6.3. A system Maven 3.8.1 or newer fails to resolve `commonj.sdo` (pulled in by `jaxws-ri`), because it blocks the plain-HTTP Eclipse repository that dependency comes from.
+
+Steps:
+ - Clone the repository in your computer by executing: ```git clone https://github.com/COG-GTM/BankWS.git```, then ```cd BankWS```
+ - If more than one JDK is installed or `JAVA_HOME` is already set, point `JAVA_HOME` at JDK 11 (on Ubuntu amd64: ```export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64```; on arm64 the directory ends in `-arm64`).
+ - build the project by executing:  ```sh mvnw clean install``` (`mvnw` is not committed as executable, so run it with `sh`). Port 8888 must be free: the tests start the SOAP endpoint.
+ - run the application by executing:  ```sh mvnw spring-boot:run``` (it keeps running and needs ports 8080 and 8888 free)
+ - On Windows, run `.\mvnw.cmd clean install` and `.\mvnw.cmd spring-boot:run` instead (PowerShell needs the `.\`); `mvnw.cmd` needs `JAVA_HOME` set to JDK 11 even with one JDK installed.
+ - In another terminal, access the wsdl in url: ```http://localhost:8888/baws?wsdl``` to check if application started correctly.
